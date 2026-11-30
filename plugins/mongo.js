@@ -6,7 +6,7 @@ const mongoMethods = require(path.join(__dirname, '..', 'db'))
 
 const MONGO_URL = process.env.NODE_ENV === 'test'
   ? `mongodb://${config.MONGO.HOST}/${config.MONGO.TEST}`
-  : `mongodb://${config.MONGO.HOST}/${config.MONGO.DB}`
+  : process.env.CORLIEF_MONGO_URL || `mongodb://${config.MONGO.HOST}/${config.MONGO.DB}`
 
 module.exports = {
   name: 'mongo',
@@ -18,6 +18,8 @@ module.exports = {
         autoReconnect: true,
         reconnectTries: 1000,
         reconnectInterval: 5000
+      }).catch(() => {
+        logger.error('Failed to establish the MongoDB connection')
       })
 
     var db = mongoose.connection
@@ -31,12 +33,12 @@ module.exports = {
     })
 
     db.on('error', (err) => {
-      logger.error(`Connection error: ${err.message}`)
+      logger.error(`MongoDB connection error: ${err.name}`)
     })
 
     if (process.env.NODE_ENV !== 'test') {
       db.once('open', function () {
-        logger.info(`Connected to ${MONGO_URL}`)
+        logger.info('Successfully connected to MongoDB')
       })
     }
 
