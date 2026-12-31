@@ -1,4 +1,4 @@
-FROM node:10.24.1-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 COPY . .
@@ -6,6 +6,6 @@ COPY . .
 # we have python dependencies
 RUN apk add --update openssl openssh git && rm -rf /var/cache/apk/*
 
-RUN npm install
+RUN npm ci
 RUN npm run gen-keys
 ENTRYPOINT ["npm", "start"]

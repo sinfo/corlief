@@ -1,8 +1,8 @@
-FROM node:10
+FROM node:24
 
 WORKDIR /app
 COPY . .
 
-RUN npm install
+RUN npm ci
 RUN npm run gen-keys
 ENTRYPOINT ["npm", "run", "production"]

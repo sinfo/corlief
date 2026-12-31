@@ -1,6 +1,6 @@
 language: node_js
 node_js:
-- 12.18.2
+- 24
 env:
   matrix:
   - MONGODB=2.7.8
