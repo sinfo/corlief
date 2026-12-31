@@ -12,14 +12,6 @@ module.exports = {
   name: 'mongo',
   version: '1.0.0',
   register: async (server, options) => {
-    mongoose.connect(MONGO_URL,
-      {
-        useNewUrlParser: true,
-        autoReconnect: true,
-        reconnectTries: 1000,
-        reconnectInterval: 5000
-      })
-
     var db = mongoose.connection
 
     db.on('connecting', () => {
@@ -39,6 +31,14 @@ module.exports = {
         logger.info(`Connected to ${MONGO_URL}`)
       })
     }
+
+    await mongoose.connect(MONGO_URL,
+      {
+        useNewUrlParser: true,
+        autoReconnect: true,
+        reconnectTries: 1000,
+        reconnectInterval: 5000
+      })
 
     server.method('link.create', mongoMethods.link.create)
     server.method('link.delete', mongoMethods.link.delete)
