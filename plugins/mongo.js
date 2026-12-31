@@ -35,9 +35,8 @@ module.exports = {
     await mongoose.connect(MONGO_URL,
       {
         useNewUrlParser: true,
-        autoReconnect: true,
-        reconnectTries: 1000,
-        reconnectInterval: 5000
+        useUnifiedTopology: true,
+        useCreateIndex: true
       })
 
     server.method('link.create', mongoMethods.link.create)
